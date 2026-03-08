@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minecraft Enchantment Ordering Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Minecraft Enchantment Ordering Tool</h1>
+
+      <div class="headerRow">
+        <div class="blurb">
+          <p>
+            The order you use an anvil matters. Every anvil operation increases <strong>prior work penalty</strong>,
+            which makes later operations more expensive and can cause <strong>Too Expensive!</strong>.
+          </p>
+          <details>
+            <summary>How combining works (what this tool models)</summary>
+            <ul>
+              <li>Left slot = <strong>target</strong>, right slot = <strong>sacrifice</strong> (sacrifice is destroyed). :contentReference[oaicite:4]{index=4}</li>
+              <li>Prior work penalty for an item/book with <code>n</code> anvil uses is <code>2^n − 1</code>. :contentReference[oaicite:5]{index=5}</li>
+              <li>Result anvil uses becomes <code>max(leftUses, rightUses) + 1</code>. :contentReference[oaicite:6]{index=6}</li>
+              <li>In Survival/Adventure, any single operation costing <strong>40+</strong> levels is rejected (“Too Expensive!”). :contentReference[oaicite:7]{index=7}</li>
+              <li>This tool assumes you start from <strong>max-level books</strong> (no pre-combining low-level books first).</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="topControls">
+          <label class="smallLabel">Choose a language</label>
+          <select disabled title="Optional future feature">
+            <option>English</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- LEFT -->
+      <section class="left">
+        <div class="bar">
+          <select id="itemSelect"></select>
+        </div>
+
+        <div id="warning" class="warning" hidden></div>
+
+        <div id="enchantList" class="enchantList"></div>
+
+        <div class="checks">
+          <label><input id="allowIncompat" type="checkbox" /> Allow incompatible enchantments</label>
+          <label><input id="ignoreCap" type="checkbox" /> Ignore 40-level cap (Creative)</label>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="right">
+        <div class="optRow">
+          <div class="optTitle">Optimize for:</div>
+          <label><input type="radio" name="optMode" value="levels" checked /> Least XP/Levels</label>
+          <label><input type="radio" name="optMode" value="uses" /> Least Prior Work Penalty</label>
+          <button id="calcBtn" class="btn">Calculate</button>
+          <button id="resetBtn" class="btn btnLight">Reset</button>
+        </div>
+
+        <div class="resultBox">
+          <div id="resultHeader" class="resultHeader">
+            Select enchantments on the left, then click <strong>Calculate</strong>.
+          </div>
+
+          <div id="resultMeta" class="resultMeta"></div>
+
+          <div class="stepsTitle">Steps:</div>
+          <ol id="resultSteps" class="steps"></ol>
+
+          <div id="resultNote" class="resultNote"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Uses the standard Java anvil cost multipliers (from book) and prior work rules. :contentReference[oaicite:8]{index=8}
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
